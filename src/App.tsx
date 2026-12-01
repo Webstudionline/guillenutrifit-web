@@ -59,10 +59,13 @@ const Navbar = ({ onStart }: { onStart: () => void }) => {
         <div className="flex justify-between h-20 items-center">
           <div className="flex items-center gap-3">
             <img 
-              src="https://i.postimg.cc/N0bq2RwB/IMG_0555.png" 
+              src="/logo.png?v=2" 
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "https://i.postimg.cc/sxdj28Gk/54c11b71-b313-4592-a052-5c6e4326ac9b.jpg";
+              }}
               alt="Logo Nutrifit" 
               className="h-12 w-auto object-contain"
-              referrerPolicy="no-referrer"
             />
             <span className="text-2xl font-serif font-bold tracking-tight text-emerald-800">
               guille.<span className="text-stone-900">nutrifit</span>
@@ -173,23 +176,10 @@ const Hero = () => {
               </a>
             </div>
             
-            <div className="mt-12 flex items-center gap-6">
-              <div className="flex -space-x-3">
-                {[1, 2, 3, 4].map((i) => (
-                  <img 
-                    key={i}
-                    src={`https://picsum.photos/seed/user${i}/100/100`}
-                    className="w-12 h-12 rounded-full border-2 border-white object-cover"
-                    alt="User"
-                    referrerPolicy="no-referrer"
-                  />
-                ))}
-              </div>
-              <div className="text-sm">
-                <p className="font-bold text-stone-900">Más de 200 clientes satisfechos</p>
-                <div className="flex text-amber-400">
-                  {"★★★★★".split("").map((s, i) => <span key={i}>{s}</span>)}
-                </div>
+            <div className="mt-12 flex flex-wrap items-center gap-2.5 text-sm">
+              <p className="font-bold text-stone-900">Más de 200 clientes satisfechos</p>
+              <div className="flex items-center text-amber-400 tracking-wide">
+                {"★★★★★".split("").map((s, i) => <span key={i}>{s}</span>)}
               </div>
             </div>
           </motion.div>
@@ -202,10 +192,12 @@ const Hero = () => {
           >
             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl relative z-10 bg-stone-200">
               <img 
-                src="https://i.postimg.cc/rmCqtdMc/602ec0f5-a130-4a3a-90af-984cb7742c0a.jpg" 
+                src="/guille-hero.jpg" 
+                onError={(e) => {
+                  e.currentTarget.src = "https://i.postimg.cc/rmCqtdMc/602ec0f5-a130-4a3a-90af-984cb7742c0a.jpg";
+                }}
                 alt="Guillermo García - Nutricionista Deportivo" 
                 className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
               />
             </div>
             {/* Decorative elements */}
@@ -224,22 +216,6 @@ const Hero = () => {
                 <div>
                   <p className="text-xs text-stone-500 font-medium">Dieta Semanal</p>
                   <p className="text-sm font-bold text-stone-900">100% Personalizada</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              className="absolute bottom-1/4 -right-8 bg-white p-4 rounded-2xl shadow-xl z-20 hidden sm:block"
-            >
-              <div className="flex items-center gap-3">
-                <div className="p-2 bg-blue-100 rounded-lg text-blue-700">
-                  <Activity size={24} />
-                </div>
-                <div>
-                  <p className="text-xs text-stone-500 font-medium">Progreso</p>
-                  <p className="text-sm font-bold text-stone-900">+12% Masa Muscular</p>
                 </div>
               </div>
             </motion.div>
@@ -572,10 +548,13 @@ const WelcomeModal = ({ isOpen, onClose, onStartSurvey }: { isOpen: boolean; onC
         <div className="text-center mb-8">
           <div className="w-24 h-24 mx-auto mb-4">
             <img 
-              src="https://i.postimg.cc/N0bq2RwB/IMG_0555.png" 
+              src="/logo.png?v=2" 
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "https://i.postimg.cc/sxdj28Gk/54c11b71-b313-4592-a052-5c6e4326ac9b.jpg";
+              }}
               alt="Logo Nutrifit" 
               className="w-full h-full object-contain"
-              referrerPolicy="no-referrer"
             />
           </div>
           <h3 className="text-3xl font-serif font-bold text-stone-900">¡Bienvenid@ a Guille.nutrifit! ☺️</h3>
@@ -586,11 +565,11 @@ const WelcomeModal = ({ isOpen, onClose, onStartSurvey }: { isOpen: boolean; onC
             Acabas de comenzar el camino hacia tu mejor versión. El momento es AHORA. 🏋️‍♀️
           </p>
           <p>
-            Me presento, soy <strong>Guillermo García</strong>, Técnico Superior en Dietética y Nutrición y te voy a ayudar a conseguir todos tus objetivos.
+            Me presento, soy <strong>Guillermo García</strong>, Técnico Superior en Dietética y te voy a ayudar a conseguir todos tus objetivos.
           </p>
           <p>
             A continuación voy a pasarte un cuestionario fácil y rápido de rellenar donde recopilaré los primeros datos sobre ti. 
-            Debes de rellenarlo con total sinceridad 💪🏼
+            Rellénalo con total sinceridad 💪🏼
           </p>
           <p>
             Posteriormente analizaré estos datos y comenzaremos con el plan personalizado.
@@ -610,6 +589,22 @@ const WelcomeModal = ({ isOpen, onClose, onStartSurvey }: { isOpen: boolean; onC
           >
             Iniciar Cuestionario <ArrowRight size={24} />
           </button>
+
+          <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4 text-center">
+            <p className="text-sm font-semibold text-stone-700 mb-2">
+              ¿Tienes dudas antes de empezar?
+            </p>
+            <a
+              href="https://ig.me/m/guille.nutrifit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 text-emerald-700 hover:text-emerald-800 font-bold text-sm bg-white hover:bg-emerald-100/70 border border-emerald-200 px-5 py-2.5 rounded-xl transition-all shadow-sm"
+            >
+              <Instagram size={18} />
+              <span>Escríbeme por Instagram</span>
+            </a>
+          </div>
+
           <button 
             onClick={onClose}
             className="w-full py-2 text-stone-400 text-sm font-medium hover:text-stone-600 transition-colors"
@@ -774,7 +769,8 @@ const Transformations = () => {
       duration: "6 meses",
       description: "Evolución personal enfocada en la ganancia de masa muscular magra y mejora de la densidad.",
       detailedDescription: "Mi camino no fue fácil. Al principio, no me encontraba bien conmigo mismo y decidí empezar este camino para cambiar mi realidad por completo. Me sentía estancado, sin energía y descontento con mi imagen en el espejo. A través de una recomposición corporal meticulosa y años de estudio, logré no solo ganar masa muscular magra, sino mejorar drásticamente mi densidad muscular y simetría. Este proceso fue el resultado de aplicar protocolos de hipertrofia avanzados y una nutrición de precisión adaptada a mis necesidades biológicas cada semana. Hoy, mi físico es el reflejo de mi disciplina y conocimiento.",
-      image: "https://i.postimg.cc/CLjRGQDK/1FE86851-B26F-4E9D-9781-1C5ADE41C3C2.jpg",
+      image: "/change-guille.jpg",
+      fallbackImage: "https://i.postimg.cc/CLjRGQDK/1FE86851-B26F-4E9D-9781-1C5ADE41C3C2.jpg",
       tag: "Coach",
       gradient: "from-emerald-500 to-teal-600"
     },
@@ -784,7 +780,8 @@ const Transformations = () => {
       duration: "4 meses",
       description: "Transformación integral centrada en la reducción del porcentaje de grasa corporal.",
       detailedDescription: "Mi clienta no se encontraba bien consigo misma y decidió empezar este camino buscando una versión más saludable, fuerte y segura. Se sentía frustrada por intentos previos sin éxito y por la falta de una guía clara. Implementamos una transformación integral centrada en la reducción estratégica del porcentaje de grasa corporal sin pasar hambre ni sacrificar su vida social. Mediante un déficit calórico controlado y un entrenamiento de fuerza adaptado a su nivel, logramos una tonificación excepcional, mejorando su composición corporal global y, lo más importante, su confianza y bienestar diario. El cambio mental fue incluso mayor que el físico.",
-      image: "https://i.postimg.cc/YqbHBNBC/FA3E74EB-051F-4040-964D-79C33168DFCF.jpg",
+      image: "/change-client1.jpg",
+      fallbackImage: "https://i.postimg.cc/YqbHBNBC/FA3E74EB-051F-4040-964D-79C33168DFCF.jpg",
       tag: "Clienta",
       gradient: "from-emerald-400 to-emerald-600"
     },
@@ -794,7 +791,8 @@ const Transformations = () => {
       duration: "3 meses",
       description: "Incremento significativo de masa muscular magra y fuerza funcional.",
       detailedDescription: "Este cliente buscaba superar su estancamiento físico y decidió empezar este camino para construir una base sólida de músculo y fuerza. Implementamos un protocolo de volumen controlado, priorizando la ganancia de masa muscular magra sin acumulación excesiva de grasa. A través de un entrenamiento de fuerza progresivo y una nutrición hipercalórica optimizada, logramos un cambio notable en su volumen y densidad muscular en tiempo récord. Su compromiso con el entrenamiento pesado y la recuperación fue fundamental para transformar su físico por completo.",
-      image: "https://i.postimg.cc/ydBQN5FC/357C8231-8C56-45C7-AB2E-BB7AC3EAAA5D.jpg",
+      image: "/change-client2.jpg",
+      fallbackImage: "https://i.postimg.cc/ydBQN5FC/357C8231-8C56-45C7-AB2E-BB7AC3EAAA5D.jpg",
       tag: "Cliente",
       gradient: "from-teal-500 to-emerald-700"
     },
@@ -804,7 +802,8 @@ const Transformations = () => {
       duration: "6 meses",
       description: "Transformación asombrosa enfocada en la salud metabólica y la reducción de peso.",
       detailedDescription: "Mi clienta no se encontraba bien consigo misma y decidió empezar este camino porque sentía que su salud estaba en riesgo. Con un enfoque 100% personalizado, logramos una pérdida de peso significativa de manera saludable y sostenible. No solo cambió su físico, sino que recuperó su energía, mejoró sus analíticas y ahora disfruta de un estilo de vida activo que antes creía imposible. Es el ejemplo perfecto de que nunca es tarde para empezar.",
-      image: "https://i.postimg.cc/KjmtBhzm/0C8FAB2D-C7F3-4353-A104-D677D2FC5779.jpg",
+      image: "/change-client3.jpg",
+      fallbackImage: "https://i.postimg.cc/KjmtBhzm/0C8FAB2D-C7F3-4353-A104-D677D2FC5779.jpg",
       tag: "Clienta",
       gradient: "from-emerald-600 to-teal-800"
     },
@@ -814,7 +813,8 @@ const Transformations = () => {
       duration: "4 meses",
       description: "Reducción drástica de grasa corporal y mejora de la salud general.",
       detailedDescription: "Este cliente no se encontraba bien consigo mismo y decidió empezar este camino porque sentía que su peso estaba limitando su vida diaria. Se sentía cansado y sin motivación. Implementamos un plan integral de pérdida de peso, combinando un déficit calórico sostenible con entrenamiento de fuerza para preservar la masa muscular. El resultado fue una transformación física asombrosa, perdiendo una cantidad significativa de grasa y ganando una vitalidad que ha cambiado su forma de ver el mundo. Su disciplina ha sido el motor de este gran cambio.",
-      image: "https://i.postimg.cc/d1s09s2h/1D75CA90-5B8C-4FD7-AC9F-4FFA63503A98.jpg",
+      image: "/change-client4.jpg",
+      fallbackImage: "https://i.postimg.cc/d1s09s2h/1D75CA90-5B8C-4FD7-AC9F-4FFA63503A98.jpg",
       tag: "Cliente",
       gradient: "from-emerald-700 to-teal-900"
     }
@@ -858,9 +858,13 @@ const Transformations = () => {
               <div className="w-full md:w-1/2 h-[40vh] md:h-auto bg-stone-100 relative">
                 <img 
                   src={selectedCase.image} 
+                  onError={(e) => {
+                    if (selectedCase.fallbackImage) {
+                      e.currentTarget.src = selectedCase.fallbackImage;
+                    }
+                  }}
                   alt={selectedCase.name}
                   className="w-full h-full object-contain"
-                  referrerPolicy="no-referrer"
                 />
                 <div className={`absolute top-6 left-6 bg-gradient-to-br ${selectedCase.gradient} text-white px-4 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-xl`}>
                   {selectedCase.change}
@@ -965,9 +969,13 @@ const Transformations = () => {
                 <div className="aspect-[3/4] overflow-hidden relative bg-stone-50">
                   <img 
                     src={item.image} 
+                    onError={(e) => {
+                      if (item.fallbackImage) {
+                        e.currentTarget.src = item.fallbackImage;
+                      }
+                    }}
                     alt={`Transformación de ${item.name}`}
                     className="w-full h-full object-contain transition-transform duration-1000 group-hover:scale-110"
-                    referrerPolicy="no-referrer"
                   />
                   
                   {/* Overlay Gradient */}
@@ -1087,10 +1095,13 @@ const About = () => {
           <div className="relative">
             <div className="aspect-square rounded-full overflow-hidden border-8 border-emerald-50 shadow-2xl bg-white flex items-center justify-center p-4">
               <img 
-                src="https://i.postimg.cc/N0bq2RwB/IMG_0555.png" 
+                src="/logo.png?v=2" 
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = "https://i.postimg.cc/sxdj28Gk/54c11b71-b313-4592-a052-5c6e4326ac9b.jpg";
+                }}
                 alt="Logo Nutrifit" 
                 className="w-full h-full object-contain"
-                referrerPolicy="no-referrer"
               />
             </div>
             <div className="absolute -bottom-4 -right-4 bg-white p-6 rounded-3xl shadow-xl border border-stone-100 max-w-[200px]">
@@ -1409,10 +1420,13 @@ const Footer = () => {
     <footer className="py-12 bg-stone-50 border-t border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         <img 
-          src="https://i.postimg.cc/N0bq2RwB/IMG_0555.png" 
+          src="/logo.png?v=2" 
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = "https://i.postimg.cc/sxdj28Gk/54c11b71-b313-4592-a052-5c6e4326ac9b.jpg";
+          }}
           alt="Logo Nutrifit" 
           className="h-16 w-auto object-contain mb-4"
-          referrerPolicy="no-referrer"
         />
         <span className="text-xl font-serif font-bold tracking-tight text-emerald-800 mb-6 block">
           guille.<span className="text-stone-900">nutrifit</span>
